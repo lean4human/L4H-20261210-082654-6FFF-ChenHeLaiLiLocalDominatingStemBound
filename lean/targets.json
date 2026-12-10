@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082654-6FFF-ChenHeLaiLiLocalDominatingStemBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph on $n\\ge 2$ vertices with no isolated vertices. For any vertex $v$ of $G$ with exactly $\\ell\\ge 1$ leaf neighbours, the local average order of dominating sets containing $v$ satisfies\n$$\n\\operatorname{avd}_v(G)\\le \\frac{4n+1}{6}.\n$$\nEquality holds if and only if $\\ell=1$ and $G$ is star-like.",
+          "title": "Chen–He–Lai–Li Conjecture 6.1 on the local average order of dominating sets at a stem",
+          "value": "The equality criterion connects a bound on the mean size of dominating sets containing one fixed vertex to the leaf structure of the entire graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是一个有 $n\\ge 2$ 个顶点且无孤立顶点的有限简单无向图。对 $G$ 中任意恰有 $\\ell\\ge 1$ 个叶邻点的顶点 $v$，包含 $v$ 的支配集的局部平均阶满足\n$$\n\\operatorname{avd}_v(G)\\le \\frac{4n+1}{6}.\n$$\n等号成立当且仅当 $\\ell=1$ 且 $G$ 是类星图。",
+          "title": "关于茎顶点处支配集局部平均阶的 Chen–He–Lai–Li 猜想 6.1",
+          "value": "取等条件把包含固定顶点的支配集的平均大小上界与整张图的叶顶点结构联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tingyun Chen",
+          "Weihua He",
+          "Hong-Jian Lai",
+          "Jianping Li"
+        ],
+        "locator": "Conjecture 6.1 in §6, printed p. 12 (PDF p. 12).",
+        "path": "README.md",
+        "prior_credit": "Chen, He, Lai and Li posed Conjecture 6.1. Their Theorem 5.2 gives the bound when all neighbours of the stem are leaves or stems, and Theorem 5.3 proves strictness for every stem with at least two leaf neighbours. The cited TrureTuring theorem proves the full conjecture, including both directions of the equality characterization.",
+        "revision": "1769ad8368de8c9402f2449d72e34b7f55676746",
+        "sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e"
+      },
+      "state": "preparing",
+      "target_digest": "18fb4bffca1d3bfa79c1eaf4b9462916009a586d5e1bd48121bf547ad8c49f2c"
+    }
+  }
 }
