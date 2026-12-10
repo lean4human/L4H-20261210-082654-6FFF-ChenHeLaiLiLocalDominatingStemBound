@@ -24,6 +24,30 @@
           "value": "取等条件把包含固定顶点的支配集的平均大小上界与整张图的叶顶点结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes the single-edge graph on two vertices, disconnected graphs with positive degrees, and all positive leaf counts. The exact count preserves the paper's stem condition.",
+        "correspondence": {
+          "conclusion": "The local average is at most four times the graph order plus one, divided by six. Equality holds precisely when the count is one and the entire graph is star-like.",
+          "correspondence": "Frozen README lines 5–21 and Target.lean lines 6–52 express the entire conjecture. The non-strict bound and the equality equivalence are conjoined under the same antecedents.",
+          "definitions": "Page 1 defines finite simple undirected graphs, leaves, stems and domination. Page 2 defines the containing-vertex average. Lemma 5.1 on page 9 defines star-like.",
+          "hypotheses": "The graph has at least two vertices and no isolated vertices. The selected vertex has exactly the specified positive natural number of leaf neighbours.",
+          "reviewer": "site-review-tfyYW_fIIMfI0lrukVIlseKltgIsgFj2VAHx7a7Bl0g",
+          "scope": "The proposition is the full conjecture as posed in v1. Theorems 5.2 and 5.3 give partial results, and the cited TrureTuring declaration covers the full statement.",
+          "source_statement": "Conjecture 6.1 in Section 6, page 12 asks for the stated local upper bound at every stem with a positive exact leaf count and gives a biconditional for equality."
+        },
+        "dependencies": "The target uses Mathlib for simple graphs, finite sets, degrees and rational arithmetic. The pinned TrureTuring theorem is the dependency for the separate proof submission.",
+        "domains": "The vertex type is finite. Decidable equality and adjacency support its finite enumeration. Degrees and leaf counts are natural numbers. Averages and the bound are exact rationals.",
+        "evidence": {
+          "audit_sha256": "833a0a30f954b15a7b2da1c1420b8dba0d850b3de8c46087e6d44e5bd70e8f58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e99b09fbbcea16d6821f4b69b29202c002c2d43be6222474dd75edf666fc275f"
+        },
+        "nonvacuity": "The whole vertex set dominates and contains the selected vertex, making the local family nonempty. The single-edge graph on two vertices realizes equality at either endpoint.",
+        "preparer": "site-publication-1769ad8368de8c9402f2449d72e34b7f55676746",
+        "reviewer": "site-review-tfyYW_fIIMfI0lrukVIlseKltgIsgFj2VAHx7a7Bl0g",
+        "source_sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e",
+        "target_digest": "18fb4bffca1d3bfa79c1eaf4b9462916009a586d5e1bd48121bf547ad8c49f2c"
+      },
       "source": {
         "authors": [
           "Tingyun Chen",
@@ -37,7 +61,7 @@
         "revision": "1769ad8368de8c9402f2449d72e34b7f55676746",
         "sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18fb4bffca1d3bfa79c1eaf4b9462916009a586d5e1bd48121bf547ad8c49f2c"
     }
   }
