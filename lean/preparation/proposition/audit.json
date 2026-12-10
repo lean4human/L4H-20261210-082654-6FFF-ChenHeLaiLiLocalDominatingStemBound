@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Graphs of order two are included. Disconnected graphs are included whenever all of their vertices have positive degree.",
+      "clause": "graph-domain",
+      "conclusion": "These graph premises govern the same conjunction consisting of the upper bound and the two directions of the equality classification.",
+      "definitions": "`SimpleGraph` gives undirected adjacency without loops, and `Fintype.card V` is the number of vertices in the paper's `G`.",
+      "dependencies": "Finite enumeration and decidable equality and adjacency support the finite Lean representation. Every finite simple graph has such instances.",
+      "hypotheses": "The order premise is exactly `2 ≤ Fintype.card V`. Positive degree at every vertex is the no-isolated-vertices premise.",
+      "nonvacuity": "The graph with two vertices and one edge satisfies the graph conditions and either vertex satisfies the stem conditions with leaf count one.",
+      "quantifiers": "Universally quantify over a finite vertex type and over a simple graph on that type. The selected vertex is a member of that type.",
+      "scope_and_credit": "Section 1, page 1 fixes the graph convention and Conjecture 6.1 on page 12 gives the order and positive-degree assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints of a single-edge component are both leaves, and each endpoint can also be a stem under the paper's definition.",
+      "clause": "leaf",
+      "conclusion": "Leaf status filters adjacent vertices in the stem count and is also the first alternative in the whole-graph star-like predicate.",
+      "definitions": "Degree is the number of adjacent vertices of the simple graph. The predicate `Leaf G v` tests degree exactly one.",
+      "dependencies": "The predicate uses `SimpleGraph.degree` in the graph under consideration. Decidability permits filtering its finite vertex set.",
+      "hypotheses": "The degree-one test defines leaf status without adding a connectedness hypothesis or preconditions on the degrees of neighbours.",
+      "nonvacuity": "Each vertex of the two-vertex single-edge graph has degree one, so the leaf predicate is inhabited within the target domain.",
+      "quantifiers": "The leaf predicate applies to any vertex of the same graph. A leaf is checked by its own degree in that graph.",
+      "scope_and_credit": "The degree-one definition is stated in Section 1 on page 1. Conjecture 6.1 uses this definition through its stem and star-like terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with zero leaf neighbours is outside the conjecture. For count one there is a possible equality case, and higher counts remain in scope.",
+      "clause": "positive-exact-stem-count",
+      "conclusion": "The same exact count is used in the antecedent and in the equality criterion. The upper bound applies for every eligible positive count.",
+      "definitions": "Filter the finite vertex set by adjacency to `v` and by degree one at the neighbour, then count the resulting vertices.",
+      "dependencies": "The count is the cardinality of `leafNeighbors` and uses the degree-one predicate. Every eligible neighbour is counted once.",
+      "hypotheses": "Target lines 48–49 enforce both `leafCount G v = l` and `1 ≤ l`, giving exactly the positive number of leaf neighbours stipulated in the conjecture.",
+      "nonvacuity": "An endpoint of the two-vertex single-edge graph has exactly one leaf neighbour. A three-vertex star has a centre with two leaf neighbours.",
+      "quantifiers": "The target quantifies over an arbitrary vertex and a natural number `l`. The graph and selected vertex determine the unique eligible count.",
+      "scope_and_credit": "Section 1, page 1 gives the leaf-neighbour collection and the meaning of l-stem. Conjecture 6.1, page 12 specifies the positive count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole vertex set satisfies domination, including for disconnected input graphs. The empty set fails domination in the target's nonempty graphs.",
+      "clause": "dominating-family",
+      "conclusion": "Only dominating subsets enter `domSets`. The local family is then obtained from that family by additionally requiring the specified vertex.",
+      "definitions": "`x ∈ S ∨ ∃ y ∈ S, G.Adj x y` is closed-neighbourhood domination. `domSets` filters the powerset of the whole finite vertex set by it.",
+      "dependencies": "The conversion from a finite subset to a set preserves membership. Undirected adjacency agrees with the paper's neighbour relation.",
+      "hypotheses": "The test applies to subsets of the vertex type. Membership already satisfies the condition for a vertex inside the chosen subset.",
+      "nonvacuity": "For every input graph, the whole vertex set is included in its own powerset and satisfies the first disjunct at every vertex.",
+      "quantifiers": "Domination universally tests each vertex of the graph. A witness for a vertex outside the set must belong to the same chosen set.",
+      "scope_and_credit": "Section 1, page 1 defines domination by the closed neighbourhood of the chosen subset and the equivalent condition on outside vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every eligible input gives a nonempty local family, including a two-vertex graph or a graph with multiple connected components.",
+      "clause": "conditioning-on-v",
+      "conclusion": "Both the numerator and the denominator of the local average use this same family, so the conclusion concerns the conditional mean.",
+      "definitions": "`domSetsAt G v` is the subfamily obtained by filtering `domSets G` for membership of `v`, which is the paper's local family.",
+      "dependencies": "The construction depends on `domSets` and decidable membership of `v` in each finite subset. It weights every surviving set once.",
+      "hypotheses": "The selected vertex belongs to the same vertex type as the graph. The filter adds exactly the condition that the dominating subset contain that vertex.",
+      "nonvacuity": "The whole vertex set dominates and contains `v`, so it survives both filters and witnesses positive cardinality of the local family.",
+      "quantifiers": "Fix the vertex selected by the universal target when forming the family. The membership condition is tested separately for each dominating subset.",
+      "scope_and_credit": "Section 1, page 2 defines the containing-v family used by Conjecture 6.1. The full-set witness is made explicit in frozen README line 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even when the family is small, its full-vertex-set member ensures division by a nonzero cardinality. Fractional means are kept exactly.",
+      "clause": "rational-average",
+      "conclusion": "The rational quotient is exactly the local average displayed in the frozen manuscript and is the left-hand side of both target relations.",
+      "definitions": "`familyAverage` sums each member's cardinality in the rationals and divides by the family cardinality. `avdAt` supplies the containing-vertex family.",
+      "dependencies": "This uses finite sums and the ordinary embedding of natural cardinalities into the rationals, preserving both equality and order.",
+      "hypotheses": "Both cardinalities are finite. The denominator is positive because the full vertex set belongs to the local family; no extra premise is required.",
+      "nonvacuity": "For either vertex of the single-edge two-vertex graph, the eligible subsets have sizes one and two, giving the exact mean three halves.",
+      "quantifiers": "Sum the order of each member of the local family once, with the graph and the selected vertex held fixed for the whole average.",
+      "scope_and_credit": "The definition is in Section 1, page 2 and is the local average of all dominating subsets containing v, as used in Conjecture 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different components can satisfy the vertexwise alternatives independently. A vertex that is both a leaf and a stem is admissible.",
+      "clause": "star-like",
+      "conclusion": "The conjunction on the right-hand side of the equality equivalence combines `l = 1` with the whole-graph `StarLike G` predicate.",
+      "definitions": "Each vertex is a leaf or has exact leaf count one or exact leaf count two. These two positive counts are the allowed stems in Lemma 5.1.",
+      "dependencies": "The alternatives use the same degree-one and exact leaf-neighbour count definitions as the rest of the frozen target.",
+      "hypotheses": "The star-like condition pertains to the entire input graph, and the selected vertex's exact leaf count one is a separate condition for equality.",
+      "nonvacuity": "The graph with one edge is star-like because each vertex is a leaf. A disjoint union of edges also satisfies the predicate.",
+      "quantifiers": "`StarLike G` quantifies over every vertex of `G`. Its three alternatives apply independently at each vertex of the graph.",
+      "scope_and_credit": "Section 5, Lemma 5.1, page 9 defines the star-like condition in a citation to Beaton and Cameron. Conjecture 6.1 applies it to local equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation permits equality at count one and is strict at every count of two or greater once the second conjunct is used.",
+      "clause": "upper-bound",
+      "conclusion": "The first conjunct asserts the non-strict upper bound with the same fraction and the same orientation as the displayed conjecture.",
+      "definitions": "`avdAt G v` is the local rational mean. The right side casts the graph order to the rationals and forms four times that order plus one, divided by six.",
+      "dependencies": "The comparison depends on the exact rational local average and the finite vertex cardinality. It uses the ordinary rational order relation.",
+      "hypotheses": "The order, positive-degree and exact positive leaf-count hypotheses suffice. The target imposes no degree condition on the other neighbours of `v`.",
+      "nonvacuity": "For the graph consisting of a single edge the right side evaluates to three halves, and the local mean also equals three halves.",
+      "quantifiers": "The bound is for each graph and any selected vertex and positive exact leaf count satisfying the antecedent of the universal target.",
+      "scope_and_credit": "Conjecture 6.1, page 12 states the full bound. Theorems 5.2 and 5.3 give partial cases on pages 9–11. The fixed TrureTuring result covers the full bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph on two vertices joined by one edge realizes equality. A stem with two or more leaf neighbours cannot realize equality.",
+      "clause": "equality-iff",
+      "conclusion": "`↔` asserts both that equality forces the two stated conditions and that their conjunction yields equality to the same rational expression.",
+      "definitions": "The left side is equality of the local mean to the exact bound. The right side is the conjunction of exact count one and star-likeness of the whole graph.",
+      "dependencies": "The same `avdAt`, rational fraction and exact count are used as in the bound. The classification also uses the previously defined whole-graph predicate.",
+      "hypotheses": "All graph and stem premises continue to apply in both directions. Star-likeness and exact count one occur together on the right side.",
+      "nonvacuity": "For either endpoint of the single-edge graph the leaf count is one and the graph is star-like. The local average meets the bound.",
+      "quantifiers": "The equivalence is inside the same quantifiers and graph and stem premises as the upper bound, for the same selected vertex and count.",
+      "scope_and_credit": "Conjecture 6.1, page 12 states both directions. Theorem 5.2 classifies equality for its own bound using the residual graph. The fixed TrureTuring result gives the conjecture's full equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e99b09fbbcea16d6821f4b69b29202c002c2d43be6222474dd75edf666fc275f",
+  "repository": "lean4human/L4H-20261210-082654-6FFF-ChenHeLaiLiLocalDominatingStemBound",
+  "reviewer_operation": "site-review-tfyYW_fIIMfI0lrukVIlseKltgIsgFj2VAHx7a7Bl0g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target account for all of Conjecture 6.1, including the finite simple undirected graph domain, graph order, absence of isolated vertices, exact positive stem count, containing-vertex domination family, exact rational average, non-strict upper bound and both directions of equality. The original definitions are on pages 1–2 and in Lemma 5.1 on page 9. The exact fixed-graph minimum question on page 3 has its own scope. The theorem allows disconnected graphs and imposes no additional condition on other neighbours of the chosen stem.",
+  "source_digest": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e",
+  "target_id": "proposition"
+}
