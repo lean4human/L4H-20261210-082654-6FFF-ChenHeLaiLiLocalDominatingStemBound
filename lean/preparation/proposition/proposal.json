@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph on $n\\ge 2$ vertices with no isolated vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (v : V) (l : ℕ), 2 ≤ Fintype.card V → (∀ x, 0 < G.degree x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A leaf is a vertex of degree one.",
+      "id": "leaf",
+      "lean_fragment": "noncomputable def ChenHeLaiLiStem.Leaf {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Prop := by\n  classical\n  exact G.degree v = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $\\ell$-stem has exactly $\\ell$ leaf neighbours.",
+      "id": "positive-exact-stem-count",
+      "lean_fragment": "noncomputable def ChenHeLaiLiStem.leafNeighbors {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Finset V := by\n  classical\n  exact univ.filter (fun x => G.Adj v x ∧ ChenHeLaiLiStem.Leaf G x)\n\nnoncomputable def ChenHeLaiLiStem.leafCount {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : ℕ :=\n  (ChenHeLaiLiStem.leafNeighbors G v).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ is dominating if every vertex outside $S$ has a neighbour in $S$.",
+      "id": "dominating-family",
+      "lean_fragment": "def ChenHeLaiLiStem.IsDominating {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ x, x ∈ S ∨ ∃ y ∈ S, G.Adj x y\n\nnoncomputable def ChenHeLaiLiStem.domSets {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact univ.powerset.filter (fun S => ChenHeLaiLiStem.IsDominating G (S : Set V))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\mathcal D_v(G)$ the family of dominating sets that contain $v$",
+      "id": "conditioning-on-v",
+      "lean_fragment": "noncomputable def ChenHeLaiLiStem.domSetsAt {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Finset (Finset V) := by\n  classical\n  exact (ChenHeLaiLiStem.domSets G).filter (fun S => v ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{avd}_v(G)=\\frac{\\sum_{S\\in\\mathcal D_v(G)}|S|}{|\\mathcal D_v(G)|}.",
+      "id": "rational-average",
+      "lean_fragment": "noncomputable def ChenHeLaiLiStem.familyAverage {V : Type*}\n    (F : Finset (Finset V)) : ℚ :=\n  (∑ S ∈ F, (S.card : ℚ)) / F.card\n\nnoncomputable def ChenHeLaiLiStem.avdAt {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : ℚ :=\n  ChenHeLaiLiStem.familyAverage (ChenHeLaiLiStem.domSetsAt G v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is star-like if every vertex is a leaf or a stem with one or two leaf neighbours.",
+      "id": "star-like",
+      "lean_fragment": "def ChenHeLaiLiStem.StarLike {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ x, ChenHeLaiLiStem.Leaf G x ∨\n    ChenHeLaiLiStem.leafCount G x = 1 ∨ ChenHeLaiLiStem.leafCount G x = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{avd}_v(G)\\le \\frac{4n+1}{6}.",
+      "id": "upper-bound",
+      "lean_fragment": "      ChenHeLaiLiStem.avdAt G v ≤ (4 * (Fintype.card V : ℚ) + 1) / 6 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality holds if and only if $\\ell=1$ and $G$ is star-like.",
+      "id": "equality-iff",
+      "lean_fragment": "        (ChenHeLaiLiStem.avdAt G v = (4 * (Fintype.card V : ℚ) + 1) / 6 ↔\n          l = 1 ∧ ChenHeLaiLiStem.StarLike G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1769ad8368de8c9402f2449d72e34b7f55676746",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition retains all positive leaf counts, the rational bound and both directions of the star-like equality characterization on finite simple graphs without isolated vertices.",
+      "credit": "Tingyun Chen, Weihua He, Hong-Jian Lai and Jianping Li posed Conjecture 6.1 in arXiv:2610.11446v1. The authors proved partial cases in Theorems 5.2 and 5.3. TrureTuring supplied the complete formalized result.",
+      "motivation": "The local average measures the size of a uniformly chosen dominating set conditioned on its containing a specified vertex. The conjecture asks for a bound at every stem and a criterion for attaining that bound.",
+      "statement": "Let $G$ be a finite simple undirected graph on $n\\ge 2$ vertices with no isolated vertices. For any vertex $v$ of $G$ with exactly $\\ell\\ge 1$ leaf neighbours, the local average order of dominating sets containing $v$ satisfies\n$$\n\\operatorname{avd}_v(G)\\le \\frac{4n+1}{6}.\n$$\nEquality holds if and only if $\\ell=1$ and $G$ is star-like.",
+      "title": "Chen–He–Lai–Li Conjecture 6.1 on the local average order of dominating sets at a stem"
+    },
+    "zh": {
+      "contribution": "冻结命题保留无孤立顶点的有限简单图中叶邻点数为任意正整数的情形，并保留精确有理数上界和整图类星条件所参与的取等充要条件。",
+      "credit": "Tingyun Chen、Weihua He、Hong-Jian Lai 与 Jianping Li 在 arXiv:2610.11446v1 提出猜想 6.1，并在定理 5.2 和 5.3 证明部分情形。完整形式化结果由 TrureTuring 提供。",
+      "motivation": "局部平均阶是在要求支配集包含指定顶点的条件下，均匀选取支配集所得的平均大小。猜想给出这一平均量在茎顶点处的上界及取等条件。",
+      "statement": "设 $G$ 是一个有 $n\\ge 2$ 个顶点且无孤立顶点的有限简单无向图。对 $G$ 中任意恰有 $\\ell\\ge 1$ 个叶邻点的顶点 $v$，包含 $v$ 的支配集的局部平均阶满足\n$$\n\\operatorname{avd}_v(G)\\le \\frac{4n+1}{6}.\n$$\n等号成立当且仅当 $\\ell=1$ 且 $G$ 是类星图。",
+      "title": "关于茎顶点处支配集局部平均阶的 Chen–He–Lai–Li 猜想 6.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082654-6FFF-ChenHeLaiLiLocalDominatingStemBound",
+  "review_scope": {
+    "boundary_cases": "The target includes the single-edge graph on two vertices, disconnected graphs with positive degrees, and all positive leaf counts. The exact count preserves the paper's stem condition.",
+    "correspondence": {
+      "conclusion": "The local average is at most four times the graph order plus one, divided by six. Equality holds precisely when the count is one and the entire graph is star-like.",
+      "correspondence": "Frozen README lines 5–21 and Target.lean lines 6–52 express the entire conjecture. The non-strict bound and the equality equivalence are conjoined under the same antecedents.",
+      "definitions": "Page 1 defines finite simple undirected graphs, leaves, stems and domination. Page 2 defines the containing-vertex average. Lemma 5.1 on page 9 defines star-like.",
+      "hypotheses": "The graph has at least two vertices and no isolated vertices. The selected vertex has exactly the specified positive natural number of leaf neighbours.",
+      "reviewer": "site-review-tfyYW_fIIMfI0lrukVIlseKltgIsgFj2VAHx7a7Bl0g",
+      "scope": "The proposition is the full conjecture as posed in v1. Theorems 5.2 and 5.3 give partial results, and the cited TrureTuring declaration covers the full statement.",
+      "source_statement": "Conjecture 6.1 in Section 6, page 12 asks for the stated local upper bound at every stem with a positive exact leaf count and gives a biconditional for equality."
+    },
+    "dependencies": "The target uses Mathlib for simple graphs, finite sets, degrees and rational arithmetic. The pinned TrureTuring theorem is the dependency for the separate proof submission.",
+    "domains": "The vertex type is finite. Decidable equality and adjacency support its finite enumeration. Degrees and leaf counts are natural numbers. Averages and the bound are exact rationals.",
+    "nonvacuity": "The whole vertex set dominates and contains the selected vertex, making the local family nonempty. The single-edge graph on two vertices realizes equality at either endpoint.",
+    "preparer": "site-publication-1769ad8368de8c9402f2449d72e34b7f55676746",
+    "reviewer": "site-review-tfyYW_fIIMfI0lrukVIlseKltgIsgFj2VAHx7a7Bl0g",
+    "source_sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e",
+    "target_digest": "18fb4bffca1d3bfa79c1eaf4b9462916009a586d5e1bd48121bf547ad8c49f2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tingyun Chen",
+      "Weihua He",
+      "Hong-Jian Lai",
+      "Jianping Li"
+    ],
+    "locator": "Conjecture 6.1 in §6, printed p. 12 (PDF p. 12).",
+    "path": "README.md",
+    "prior_credit": "Chen, He, Lai and Li posed Conjecture 6.1. Their Theorem 5.2 gives the bound when all neighbours of the stem are leaves or stems, and Theorem 5.3 proves strictness for every stem with at least two leaf neighbours. The cited TrureTuring theorem proves the full conjecture, including both directions of the equality characterization.",
+    "revision": "1769ad8368de8c9402f2449d72e34b7f55676746",
+    "sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e"
+  },
+  "source_digest": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e",
+  "sources": {
+    "README.md": {
+      "sha256": "2e09f403c577c4f37bc7ed7643b881f0a2084b0a35932007f7639fa878eb242e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\ndef ChenHeLaiLiStem.IsDominating {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=\n  ∀ x, x ∈ S ∨ ∃ y ∈ S, G.Adj x y\n\nnoncomputable def ChenHeLaiLiStem.domSets {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact univ.powerset.filter (fun S => ChenHeLaiLiStem.IsDominating G (S : Set V))\n\nnoncomputable def ChenHeLaiLiStem.domSetsAt {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Finset (Finset V) := by\n  classical\n  exact (ChenHeLaiLiStem.domSets G).filter (fun S => v ∈ S)\n\nnoncomputable def ChenHeLaiLiStem.familyAverage {V : Type*}\n    (F : Finset (Finset V)) : ℚ :=\n  (∑ S ∈ F, (S.card : ℚ)) / F.card\n\nnoncomputable def ChenHeLaiLiStem.avdAt {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : ℚ :=\n  ChenHeLaiLiStem.familyAverage (ChenHeLaiLiStem.domSetsAt G v)\n\nnoncomputable def ChenHeLaiLiStem.Leaf {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Prop := by\n  classical\n  exact G.degree v = 1\n\nnoncomputable def ChenHeLaiLiStem.leafNeighbors {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : Finset V := by\n  classical\n  exact univ.filter (fun x => G.Adj v x ∧ ChenHeLaiLiStem.Leaf G x)\n\nnoncomputable def ChenHeLaiLiStem.leafCount {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (v : V) : ℕ :=\n  (ChenHeLaiLiStem.leafNeighbors G v).card\n\ndef ChenHeLaiLiStem.StarLike {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ x, ChenHeLaiLiStem.Leaf G x ∨\n    ChenHeLaiLiStem.leafCount G x = 1 ∨ ChenHeLaiLiStem.leafCount G x = 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (v : V) (l : ℕ), 2 ≤ Fintype.card V → (∀ x, 0 < G.degree x) →\n      ChenHeLaiLiStem.leafCount G v = l → 1 ≤ l →\n      ChenHeLaiLiStem.avdAt G v ≤ (4 * (Fintype.card V : ℚ) + 1) / 6 ∧\n        (ChenHeLaiLiStem.avdAt G v = (4 * (Fintype.card V : ℚ) + 1) / 6 ↔\n          l = 1 ∧ ChenHeLaiLiStem.StarLike G)\n",
+    "state": "preparing",
+    "target_digest": "18fb4bffca1d3bfa79c1eaf4b9462916009a586d5e1bd48121bf547ad8c49f2c"
+  },
+  "target_id": "proposition"
+}
